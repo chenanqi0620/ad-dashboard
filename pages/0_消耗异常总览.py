@@ -183,27 +183,28 @@ PAGE_CONFIGS = [
         },
     },
     {
-        'name': 'DE Borussia',
-        'sheet_key': '1wgm1P-N4ZHp94m_sncl_XqRf3SQDc-zKQoJzmM-bCe4',
-        'plan_tab': 'Spots Plan',
-        'plan_type': 'standard',
-        # Meta 这条广告命名漏了 "1/2/3 ... (Reel)" 后缀且带前导空格，TT 用的是全名，统一成 MP 的叫法
-        'raw_name_mappings': {
-            'Creative Sub': {' Interview with Timo': 'Interview 1/2/3 with Timo (Reel)'},
-        },
-        # Landing Page(Brand Store) / Benefit Channel(=raw 的 Channel) 两侧已对齐，都进匹配维度
-        'extra_join_keys': ['Channel'],
-        'name_mappings': {
-            'Channel': {'otto': 'Otto'},
-            # MP 用 Awareness/Engagement，raw 落到投放层的 Reach/Videoview
-            'Objective': {'Awareness': 'Reach', 'Engagement': 'Videoview'},
-            # MP 带时长/人名后缀，raw 只有主名（都是一对一）
-            'Creative Sub': {
-                'Highlight Video 90s': 'Highlight Video',
-                'Player Posts carrousel Timo & FZD': 'Player Posts carrousel',
-            },
+    'name': 'DE Borussia',
+    'sheet_key': '1wgm1P-N4ZHp94m_sncl_XqRf3SQDc-zKQoJzmM-bCe4',
+    'plan_tab': 'Spots Plan Nov',
+    'plan_type': 'standard_no_weekday',
+    'raw_name_mappings': {
+        'Creative Sub': {
+            'Interview with Timo': 'Interview 1/2/3 with Timo (Reel)'
         },
     },
+    'extra_join_keys': ['Channel'],
+    'name_mappings': {
+        'Channel': {
+            'otto': 'Otto',
+            'Amazon': 'AMZ',
+        },
+        'Creative Sub': {
+            'Hero Film 90s': 'Hero Film',
+            'Highlight Video 90s': 'Highlight Video',
+            'Player Posts carrousel Timo & FZD': 'Player Posts carrousel',
+        },
+    },
+},
 ]
 
 EXCLUDE_PLATFORMS = ['PV', 'SEM']
