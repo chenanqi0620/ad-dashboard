@@ -168,6 +168,34 @@ PAGE_CONFIGS = [
         'creative_sub_filter': {'Google SEM': ['Product', 'Product Competitor']},
     },
     {
+    'name': 'WINBOT Xmas',
+    'sheet_key': '1RtuDyTeNqwdFtU1KIaNvcH-lu3cqHxgqZz9iBCKp8rE',
+    'plan_tab': 'Spots Plan',
+    # 此表表头下面直接是预算数据，没有星期行
+    'plan_type': 'standard_no_weekday',
+    # Benefit Channel 作为实际消耗与预算的匹配维度
+    'extra_join_keys': ['Channel'],
+    'name_mappings': {
+        # Spots Plan 与 raw data by ad 的产品名称不同
+        'Product': {
+            'WINBOT Xmas': 'Winbot',
+        },
+        # Spots Plan 使用渠道全称，raw data 使用简称或不同大小写
+        'Channel': {
+            'Boulanger': 'BLG',
+            'MediaWorld': 'Mediaworld',
+        },
+        # 统一落地页大小写
+        'Landing Page': {
+            'Product page': 'Product Page',
+        },
+        # Spots Plan 带视频时长，raw data 只保留素材主名称
+        'Creative Sub': {
+            'Hero Film 75s': 'Hero Film',
+        },
+    },
+},
+    {
         'name': 'WINBOT IFA',
         'sheet_key': '13Z_PM_l7pZSIIh19sjX_mIk21Aha1eU-wgYG4C_yY9I',
         'plan_tab': 'Spots Plan',
