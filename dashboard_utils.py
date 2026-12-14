@@ -182,7 +182,7 @@ def load_spots_plan(sheet_key, plan_tab='Spots Plan', plan_type='standard'):
     spreadsheet = _retry_on_quota(gc.open_by_key, sheet_key)
     data = read_tab(spreadsheet, plan_tab)
 
-    if plan_type == 'standard':
+    if plan_type in ('standard', 'standard_no_weekday'):
         # Auto-detect: find the header row that contains 'Country' and 'Platform'
         header_row_idx = None
         for r_idx in range(min(5, len(data))):
@@ -234,7 +234,9 @@ def load_spots_plan(sheet_key, plan_tab='Spots Plan', plan_type='standard'):
             return pd.DataFrame()
 
         date_header_row = header
-        data_start = header_row_idx + 2  # skip header + day-of-week row
+        # Most standard plans have a day-of-week row below the header. A few plans
+        # (for example WINBOT Xmas) start data immediately below the header.
+        data_start = header_row_idx + (1 if plan_type == 'standard_no_weekday' else 2)
         country_idx = col_map.get('country', 0)
         product_idx = col_map.get('product', 2)
         bc_idx = col_map.get('benefit_channel')
